@@ -32,7 +32,7 @@ import { lucideSettings, lucidePalette, lucideMonitor, lucideLayout, lucideShiel
           </div>
           <div class="flex items-center gap-2">
               @if (notice(); as message) {
-                 <span class="text-[10px] md:text-xs text-emerald-600 font-medium animate-in fade-in slide-in-from-right-2 flex items-center gap-1 bg-emerald-500/10 px-2 py-1 rounded-full border border-emerald-500/20 whitespace-nowrap">
+                 <span role="status" class="text-[10px] md:text-xs text-emerald-600 font-medium animate-in fade-in slide-in-from-right-2 flex items-center gap-1 bg-emerald-500/10 px-2 py-1 rounded-full border border-emerald-500/20 whitespace-nowrap">
                    <ng-icon name="lucideCheck" size="12"></ng-icon> {{ message }}
                  </span>
               }
@@ -427,19 +427,24 @@ export default class SettingsComponent {
     this.patchVariable(environmentIndex, variableIndex, { enabled });
   }
 
+  private noticeTimer?: ReturnType<typeof setTimeout>;
+
+  ngOnDestroy(): void {
+    clearTimeout(this.noticeTimer);
+  }
+
   saveAll(message = "Settings saved."): void {
     saveWorkspaceSettings(this.settings());
     this.notice.set(message);
-    setTimeout(() => this.notice.set(null), 3000); // Clear message after 3s
+    clearTimeout(this.noticeTimer);
+    this.noticeTimer = setTimeout(() => this.notice.set(null), 3000);
   }
 
   resetDefaults(): void {
     const defaults = createDefaultWorkspaceSettings();
     this.settings.set(defaults);
     this.timeoutInput.set(String(defaults.requestTimeoutMs));
-    saveWorkspaceSettings(defaults);
-    this.notice.set("Reset to defaults.");
-     setTimeout(() => this.notice.set(null), 3000);
+    this.saveAll("Reset to defaults.");
   }
 
   private patchVariable(
