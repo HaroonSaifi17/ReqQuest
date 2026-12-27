@@ -1,42 +1,16 @@
 # ReqQuest
 
-ReqQuest is an Angular-based API workbench for testing REST, GraphQL, and realtime connections from one UI.
+![Angular](https://img.shields.io/badge/Angular-23446c?style=flat-square) ![Analog](https://img.shields.io/badge/Analog-08776e?style=flat-square) ![Bun](https://img.shields.io/badge/Bun-75409a?style=flat-square)
 
-## Features
+An API workbench for REST requests, GraphQL queries and realtime connections. Reuse headers, environment variables and timeout settings across requests.
 
-- REST request builder with params, headers, auth, and environment variables
-- GraphQL request editor and response viewer
-- Realtime page with working WebSocket connect/send/receive flow
-- SSE stream support (receive-only)
-- Workspace settings for timeout, environments, and UI preferences
+## Quick start
 
-## Quick Start
-
-1. Install dependencies:
-
-```bash
-npm install
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-2. Start development server:
+Open [localhost:5173](http://localhost:5173). Use WebSocket for two-way messages or SSE for incoming events. Socket.IO and MQTT controls are placeholders. Avoid storing production tokens on shared devices.
 
-```bash
-npm start
-```
-
-3. Open:
-
-`http://localhost:5173`
-
-## Scripts
-
-- `npm start` - run dev server
-- `npm run build` - production build
-- `npm run test` - run tests (Vitest)
-- `npm run preview` - preview built app
-
-## Realtime Notes
-
-- WebSocket: fully supported (`ws://` and `wss://`)
-- SSE: supported for receiving events
-- Socket.IO and MQTT: UI exists, transport layer not implemented yet
+Run `bun run test --run` for Vitest and `bun run build` for a production build.
